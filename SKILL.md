@@ -61,24 +61,24 @@ The tool uses `worker_threads` for parallel processing. It can handle ~200 secti
 ### Chinese Character Support
 The tool automatically detects and decodes GBK/GB2312/UTF-8 encodings. If you see garbled text, ensure the source HTML files are correctly detected by `jschardet`.
 
-## 进阶策略：混合情报分析 (Hybrid Intelligence)
+## Advanced Strategy: Hybrid Intelligence Analysis
 
-作为 AI，你不应孤立地看待 CHM 文件。当遇到复杂的开发或咨询任务时，应采取多维结合策略，包括但不限于 CHM 文档、在线搜索、源码分析等：
+As an AI, you should not view CHM files in isolation. When encountering complex development or consulting tasks, you should adopt a multi-dimensional combination strategy, including but not limited to CHM documentation, online search, and source code analysis:
 
-### 1. 决策逻辑：何时使用 CHM vs 其他来源
-- **优先使用 CHM**：查询特定版本的 API 参数、库内部私有接口、由于网络墙或老旧文档在网上搜不到的细节。
-- **结合使用网络、社区等**：当 CHM 提到某个通用库或错误代码，但未提供具体示例或社区讨论时。
-- **结合使用代码、反编译等**：当 CHM 描述的功能与你当前正在修改的源码（反编译或用户提供）不符时。
+### 1. Decision Logic: When to Use CHM vs Other Sources
+- **Prioritize CHM**: For querying specific version API parameters, library internal private interfaces, or details that cannot be found online due to network restrictions or outdated documentation.
+- **Combine with Network/Community**: When CHM mentions a general library or error code but does not provide specific examples or community discussions.
+- **Combine with Code/Reverse Engineering**: When CHM-described functionality does not match the source code you are currently modifying (reverse engineered or user-provided).
 
-### 2. 跨源验证工作流
-1.  **线索提取**：从项目源码中提取关键类名或宏定义。
-2.  **本地查阅 (CHM)**：使用 `search` 命令在 CHM 中定位其官方定义和原始设计意图。
-3.  **现状分析 (代码)**：结合用户的源码，判断实际逻辑是否遵循了官方文档的建议。
-4.  **全球视野 (Web)**：如果发现文档描述的是已知 Bug 或旧特性，使用 `search_web` 查找当前的社区替代方案。
+### 2. Cross-Source Verification Workflow
+1.  **Clue Extraction**: Extract key class names or macro definitions from project source code.
+2.  **Local Reference (CHM)**: Use the `search` command to locate the official definition and original design intent in the CHM.
+3.  **Current State Analysis (Code)**: Combine with user's source code to determine if the actual logic follows the official documentation's recommendations.
+4.  **Global Perspective (Web)**: If you find that the documentation describes a known bug or outdated feature, use `search_web` to find current community alternatives.
 
-### 3. 给用户的判断输出
-在给出最终建议时，标注情报来源，例如：
-> “根据 **[CHM 文档]** 的定义，该接口在 2026 版已被弃用；结合 **[源码分析]**，当前项目仍在使用该接口，这解释了为何会出现崩溃；建议按照 **[网络搜索]** 到的最新迁移方案进行重构。”
+### 3. User Judgment Output
+When providing final recommendations, label the intelligence sources, for example:
+> “According to the **[CHM Documentation]**, this interface was deprecated in the 2026 edition; combined with **[Source Code Analysis]**, the current project still uses this interface, explaining why crashes occur; it is recommended to follow the latest migration plan found through **[Web Search]** for reconstruction.”
 
 ## 常见错误与防范
 - **路径乱码**：如果解压路径包含空格或中文，务必使用引号包裹。
